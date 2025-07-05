@@ -3,6 +3,12 @@ import { FaDownload } from "react-icons/fa";
 import { Github, Linkedin} from 'lucide-react';
 import { SiNodedotjs, SiHtml5, SiReact } from "react-icons/si";
 import profilePic from "../assets/profile.jpg";
+import githubPic from "../assets/icons/github.svg";
+import linkdinPic from "../assets/icons/linkdin.svg";
+import mailPic from "../assets/icons/mail.svg";
+import nodePic from "../assets/icons/node.svg";
+import htmlPic from "../assets/icons/html1.svg";
+import reactPic from "../assets/icons/react1.svg";
 import resume from "../assets/resume.pdf";
 
 const Hero = () => {
@@ -39,12 +45,12 @@ const Hero = () => {
               href="https://github.com/yourusername"
               className="icon-circle github"
               aria-label="GitHub Profile"
-              
               target="_blank"
               rel="noopener noreferrer"
             >
-              <Github size={26} />
+              <img src={githubPic} alt="GitHub" />
             </a>
+
 
             <a
               href="https://linkedin.com/in/yourusername"
@@ -53,7 +59,7 @@ const Hero = () => {
               target="_blank"
               rel="noopener noreferrer"
             >
-              <Linkedin size={26} />
+              <img src={linkdinPic} alt="LinkdIn" />
             </a>
 
             <a
@@ -61,42 +67,7 @@ const Hero = () => {
               className="icon-circle gmail"
               aria-label="Email Contact"
             >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                className="mail-icon"
-                width="32"
-                height="32"
-              >
-                <defs>
-                  <linearGradient id="gmailStroke" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#EA4335" />
-                    <stop offset="25%" stopColor="#FBBC05" />
-                    <stop offset="50%" stopColor="#34A853" />
-                    <stop offset="100%" stopColor="#4285F4" />
-                  </linearGradient>
-                </defs>
-                <path
-                  d="M22 7L13.009 12.727a2 2 0 0 1-2.018 0L2 7"
-                  stroke="url(#gmailStroke)"
-                  strokeWidth="1.5"
-                  fill="none"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                <rect
-                  x="2"
-                  y="4"
-                  width="20"
-                  height="16"
-                  rx="2"
-                  stroke="url(#gmailStroke)"
-                  strokeWidth="1.5"
-                  fill="none"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
+              <img src={mailPic} alt="Mail" />
             </a>
           </div>
         </div>
@@ -109,15 +80,15 @@ const Hero = () => {
         </div>
 
         <div className="tech-icon tech-node" aria-label="Node.js Skill">
-          <SiNodedotjs color="white" size={24} />
+          <img src={nodePic} alt="Node" />
         </div>
 
         <div className="tech-icon tech-html" aria-label="HTML5 Skill">
-          <SiHtml5 color="white" size={24} />
+          <img src={htmlPic} alt="Html" />
         </div>
 
         <div className="tech-icon tech-react" aria-label="React Skill">
-          <SiReact color="black" size={24} />
+          <img src={reactPic} alt="React" />
         </div>
       </div>
     </section>

@@ -16,7 +16,7 @@ body {
   background-size: cover;
   background-color: #0C0112;
   color: #f3f3f3;
-  overflow-x: auto;
+  overflow-x: hidden;
   min-height: 100vh;
 }
 

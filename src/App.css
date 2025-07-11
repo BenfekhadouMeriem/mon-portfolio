@@ -492,7 +492,7 @@ a {
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-  gap: clamp(225px, 5vw, 60px);
+  gap: clamp(215px, 5vw, 60px);
 }
 
 .about-text {

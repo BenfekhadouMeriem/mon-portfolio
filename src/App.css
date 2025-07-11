@@ -31,9 +31,7 @@ body {
   
   /* Réinitialiser toutes les largeurs problématiques */
   .hero, 
-  .hero-text, 
-  .projects-grid,
-  .project-card {
+  .hero-text {
     width: 100% !important;
     max-width: 100% !important;
     min-width: 100% !important;

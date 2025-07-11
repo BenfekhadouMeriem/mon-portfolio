@@ -6,7 +6,6 @@ import omcImg from "../assets/project/omc.png";
 import suiqgameImg from "../assets/project/suiqgame.png";
 import innoImg from "../assets/project/inno.png";
 import appImg from "../assets/project/app1.png";
-import innoVideo from "../assets/project/inno_medical.mp4";
 import amyVideo from "../assets/project/flowaccent_amy.mp4";
 
 
@@ -50,7 +49,7 @@ export default function Projects() {
         image: innoImg,
         desc: "Inno Medical: Desktop application for a mini-enterprise, managing stock, invoices, and other business operations with a focus on efficiency.",
         repo: null,
-        demo: innoVideo,
+        demo: "https://drive.google.com/file/d/1_6gFQeVLIzz34WnUoTfzOpmfCgEs3Nfk/view?usp=sharing",
         tech: "PHP + sqlite",
       },
     ],

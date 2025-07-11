@@ -1243,6 +1243,7 @@ a {
 
 @media (max-width: 768px) {
   .contact-form {
+    max-width: 100%;
     padding: 30px;
     box-shadow: 0 0 20px rgba(160, 32, 240, 0.4);
   }

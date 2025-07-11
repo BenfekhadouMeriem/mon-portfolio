@@ -492,7 +492,7 @@ a {
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-  gap: clamp(215px, 5vw, 60px);
+  gap: clamp(215px, 5vw, 40px); /* Réduit de 60px à 40px pour moins d'espace */
 }
 
 .about-text {
@@ -562,16 +562,29 @@ a {
 
 .about-section .profile-image-container {
   margin-right: 0;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #1e1e1e, #292929);
+  box-shadow: 0 0 60px rgba(160, 32, 240, 0.6), 0 0 30px rgba(237, 97, 114, 0.4),
+              inset 5px 5px 12px rgba(0, 0, 0, 0.4), inset -5px -5px 12px rgba(255, 255, 255, 0.1);
+  perspective: 1200px;
+  flex: 1;
+  min-width: clamp(200px, 50vw, 415px);
+  max-width: clamp(200px, 50vw, 415px);
+  height: clamp(200px, 50vw, 415px);
+  transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  transform-style: preserve-3d;
+  will-change: transform, box-shadow;
 }
 
 @media (max-width: 768px) {
   .about-section {
-    padding: 5vw 3vw;
+    padding: clamp(20px, 5vw, 40px) clamp(10px, 3vw, 20px); /* Padding réduit pour mobile */
   }
 
   .about-content {
     flex-direction: column;
     text-align: center;
+    gap: 15px; /* Réduit de 60px à 15px pour minimiser l'espace */
   }
 
   .about-text {
@@ -583,6 +596,13 @@ a {
   .skill-button {
     font-size: 1rem;
     padding: 8px 12px;
+  }
+
+  .about-section .profile-image-container {
+    min-width: clamp(150px, 45vw, 300px); /* Image plus petite sur mobile */
+    max-width: clamp(150px, 45vw, 300px);
+    height: clamp(150px, 45vw, 300px);
+    box-shadow: 0 0 20px rgba(160, 32, 240, 0.4); /* Ombre simplifiée */
   }
 }
 
@@ -597,6 +617,16 @@ a {
 
   .description {
     font-size: clamp(0.8rem, 2.5vw, 0.9rem);
+  }
+
+  .about-content {
+    gap: 10px; /* Encore plus compact pour très petits écrans */
+  }
+
+  .about-section .profile-image-container {
+    min-width: clamp(120px, 40vw, 250px); /* Taille encore réduite */
+    max-width: clamp(120px, 40vw, 250px);
+    height: clamp(120px, 40vw, 250px);
   }
 }
 

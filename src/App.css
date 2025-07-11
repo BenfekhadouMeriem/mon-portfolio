@@ -17,6 +17,7 @@ body {
   background-color: #0C0112;
   color: #f3f3f3;
   overflow-x: hidden;
+  width: 100%;
   min-height: 100vh;
 }
 

@@ -6,7 +6,6 @@ import omcImg from "../assets/project/omc.png";
 import suiqgameImg from "../assets/project/suiqgame.png";
 import innoImg from "../assets/project/inno.png";
 import appImg from "../assets/project/app1.png";
-import amyVideo from "../assets/project/flowaccent_amy.mp4";
 
 
 export default function Projects() {
@@ -58,7 +57,7 @@ export default function Projects() {
         image: appImg,
         desc: "E-Learning App: Mobile application for a startup, offering podcasts, a chatbot, games, and educational content to enhance learning experiences.",
         repo: null,
-        demo: amyVideo,
+        demo: "https://drive.google.com/file/d/1tEJGk6vjWSZTI5d4cBsPnPGjTUI2Iekn/view?usp=sharing",
         tech: "Flutter + Dart + Firebase",
       },
     ],

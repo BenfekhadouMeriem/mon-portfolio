@@ -21,6 +21,26 @@ body {
   min-height: 100vh;
 }
 
+/* Correction globale pour le débordement mobile */
+@media (max-width: 768px) {
+  html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+    position: relative;
+  }
+  
+  /* Réinitialiser toutes les largeurs problématiques */
+  .hero, 
+  .hero-text, 
+  .projects-grid,
+  .project-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 100% !important;
+  }
+}
+
+
 a {
   text-decoration: none;
   color: inherit;

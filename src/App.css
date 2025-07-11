@@ -849,6 +849,7 @@ a {
 
 
 /* Projects Section */
+/* Projects Section */
 .projects-section {
   padding: clamp(40px, 8vw, 80px) clamp(20px, 5vw, 40px);
   color: #f3f3f3;
@@ -1102,23 +1103,53 @@ a {
 
 @media (max-width: 1024px) {
   .projects-grid {
-    grid-template-columns: repeat(2, minmax(250px, 1fr));
+    grid-template-columns: repeat(2, minmax(220px, 1fr)); /* Réduit de 250px à 220px */
   }
 }
 
 @media (max-width: 768px) {
   .projects-grid {
     grid-template-columns: 1fr;
+    gap: 20px; /* Réduit de 30px à 20px */
   }
 
   .project-card,
   .project-card.empty {
-    min-height: 300px;
+    min-height: 280px; /* Réduit de 300px à 280px */
+    padding: 15px; /* Réduit de 20px à 15px */
+  }
+
+  .project-image {
+    margin-bottom: 10px; /* Réduit de 15px à 10px */
+  }
+
+  .project-desc {
+    font-size: clamp(0.8rem, 2.5vw, 0.9rem); /* Réduit légèrement */
+    margin-bottom: 15px; /* Réduit de 20px à 15px */
+  }
+
+  .project-tech {
+    font-size: clamp(0.7rem, 2vw, 0.8rem); /* Réduit légèrement */
+    margin-bottom: 15px; /* Réduit de 20px à 15px */
+  }
+
+  .project-links {
+    gap: 15px; /* Réduit de 20px à 15px */
+  }
+
+  .repo-btn,
+  .demo-btn {
+    padding: clamp(6px, 1.5vw, 8px) clamp(12px, 2.5vw, 16px); /* Padding réduit */
+    font-size: clamp(0.7rem, 2vw, 0.8rem); /* Réduit légèrement */
+  }
+
+  .link-icon {
+    font-size: clamp(0.8rem, 2vw, 0.9rem); /* Réduit légèrement */
   }
 
   .arrow-btn {
-    padding: 8px;
-    font-size: 1rem;
+    padding: 6px; /* Réduit de 8px */
+    font-size: 0.9rem; /* Réduit de 1rem */
   }
 
   .project-tabs {
@@ -1135,8 +1166,21 @@ a {
     padding: 8px 15px;
     font-size: clamp(0.8rem, 2.5vw, 0.9rem);
   }
-}
 
+  .project-card,
+  .project-card.empty {
+    min-height: 240px; /* Réduit de 280px à 240px */
+    padding: 12px; /* Réduit de 15px à 12px */
+  }
+
+  .project-desc {
+    font-size: clamp(0.7rem, 2vw, 0.8rem); /* Réduit légèrement */
+  }
+
+  .project-tech {
+    font-size: clamp(0.6rem, 1.8vw, 0.7rem); /* Réduit légèrement */
+  }
+}
 /* Contact Section */
 .contact-section {
   padding: clamp(30px, 6vw, 55px) clamp(15px, 4vw, 30px);

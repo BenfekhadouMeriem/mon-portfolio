@@ -1,0 +1,41 @@
+<svg width="125" height="125" viewBox="0 0 125 125" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M104.167 75.5209V33.8542C104.167 24.0333 104.167 19.1228 101.116 16.0718C98.0648 13.0209 93.1543 13.0209 83.3334 13.0209H41.6667C31.8458 13.0209 26.9353 13.0209 23.8843 16.0718C20.8334 19.1228 20.8334 24.0333 20.8334 33.8542V75.5209" stroke="url(#paint0_linear_354_458)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M18.2167 80.8096L20.935 75.5209H103.916L106.783 80.8096C114.298 94.6717 116.17 101.603 113.313 106.791C110.457 111.979 102.883 111.979 87.7364 111.979L37.2636 111.979C22.1167 111.979 14.5433 111.979 11.6868 106.791C8.83031 101.603 10.7017 94.6717 18.2167 80.8096Z" stroke="url(#paint1_linear_354_458)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M80.7291 36.4584L85.5203 40.588C87.5345 42.3241 88.5416 43.1922 88.5416 44.2709C88.5416 45.3496 87.5345 46.2176 85.5203 47.9537L80.7291 52.0834" stroke="url(#paint2_linear_354_458)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M44.2709 36.4584L39.4797 40.588C37.4655 42.3241 36.4584 43.1922 36.4584 44.2709C36.4584 45.3496 37.4655 46.2176 39.4797 47.9537L44.2709 52.0834" stroke="url(#paint3_linear_354_458)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M67.7083 31.25L57.2916 57.2917" stroke="url(#paint4_linear_354_458)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<g filter="url(#filter0_f_354_458)">
+<circle cx="62.5" cy="62.5" r="17.5" fill="url(#paint5_linear_354_458)"/>
+</g>
+<defs>
+<filter id="filter0_f_354_458" x="11" y="11" width="103" height="103" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="17" result="effect1_foregroundBlur_354_458"/>
+</filter>
+<linearGradient id="paint0_linear_354_458" x1="62.5" y1="13.0209" x2="62.5" y2="75.5209" gradientUnits="userSpaceOnUse">
+<stop stop-color="#A020F0"/>
+<stop offset="1" stop-color="#ED6172"/>
+</linearGradient>
+<linearGradient id="paint1_linear_354_458" x1="62.4999" y1="75.5209" x2="62.4999" y2="111.979" gradientUnits="userSpaceOnUse">
+<stop stop-color="#A020F0"/>
+<stop offset="1" stop-color="#ED6172"/>
+</linearGradient>
+<linearGradient id="paint2_linear_354_458" x1="84.6354" y1="36.4584" x2="84.6354" y2="52.0834" gradientUnits="userSpaceOnUse">
+<stop stop-color="#A020F0"/>
+<stop offset="1" stop-color="#ED6172"/>
+</linearGradient>
+<linearGradient id="paint3_linear_354_458" x1="40.3646" y1="36.4584" x2="40.3646" y2="52.0834" gradientUnits="userSpaceOnUse">
+<stop stop-color="#A020F0"/>
+<stop offset="1" stop-color="#ED6172"/>
+</linearGradient>
+<linearGradient id="paint4_linear_354_458" x1="62.5" y1="31.25" x2="62.5" y2="57.2917" gradientUnits="userSpaceOnUse">
+<stop stop-color="#A020F0"/>
+<stop offset="1" stop-color="#ED6172"/>
+</linearGradient>
+<linearGradient id="paint5_linear_354_458" x1="62.5" y1="45" x2="62.5" y2="80" gradientUnits="userSpaceOnUse">
+<stop stop-color="#B743FF"/>
+<stop offset="1" stop-color="#ED6172"/>
+</linearGradient>
+</defs>
+</svg>

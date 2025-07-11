@@ -1,39 +1,85 @@
 import { useState } from "react";
-import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
+import { FaGithub, FaExternalLinkAlt, FaArrowLeft, FaArrowRight } from "react-icons/fa";
+import globalAgriImg from "../assets/project/agri.png";
+import hackathonImg from "../assets/project/hackathon.png";
+import omcImg from "../assets/project/omc.png";
+import suiqgameImg from "../assets/project/suiqgame.png";
+import innoImg from "../assets/project/inno.png";
+import appImg from "../assets/project/app1.png";
+import innoVideo from "../assets/project/inno_medical.mp4";
+import amyVideo from "../assets/project/flowaccent_amy.mp4";
+
 
 export default function Projects() {
   const [activeTab, setActiveTab] = useState("web");
+  const [startIndex, setStartIndex] = useState(0);
 
   const projects = {
     web: [
       {
-        image: "https://via.placeholder.com/300x150",
-        desc:
-          "A clean, focused checkout UI for an e-commerce platform. Designed to reduce friction and maximize conversions through clear layout, validation, and trust-building elements.",
+        image: globalAgriImg,
+        desc: "Global Agri Food: Corporate website for an Algerian agri-food distributor, built during my internship and used as my license PFE. Features admin login (admin/adminadmin) and focuses on trust-building with clear structure and intuitive navigation.",
+        repo: null,
+        demo: "https://global-agrifood.rf.gd/",
+        tech: "Laravel + sql",
       },
       {
-        image: "https://via.placeholder.com/300x150",
-        desc:
-          "Clinic management dashboard built for clarity and efficiency. Prioritizes quick access to patient data, appointment stats, and admin tools via clear layout and visual hierarchy.",
+        image: omcImg,
+        desc: "OMC Portfolio: Personal portfolio website created as a member of the OMC club, showcasing clean design and responsive layout.",
+        repo: "https://github.com/BenfekhadouMeriem/porfolio-omc",
+        demo: "https://benfekhadoumeriem.github.io/porfolio-omc/",
+        tech: "React + Tailwind CSS",
       },
       {
-        image: "https://via.placeholder.com/300x150",
-        desc:
-          "Corporate website for an Algerian agri-food distributor, focused on trust-building through clear structure, strong visuals, and intuitive navigation.",
+        image: hackathonImg,      
+        desc: "MySite: Web app built during an OMC hackathon. Features a modern responsive UI and admin login (admin@example.com / 1234), focused on clean structure and intuitive user experience.",
+        repo: null,
+        demo: "https://mysite-xi-rouge.vercel.app/",
+        tech: "React + Tailwind CSS",
+      },
+      {
+        image: suiqgameImg,
+        desc: "Squid Game: A web-based 'Red Light, Green Light' game inspired by the series, built with vanilla web technologies for an engaging user experience.",
+        repo: "https://github.com/BenfekhadouMeriem/squid-game",
+        demo: "https://benfekhadoumeriem.github.io/squid-game/games/red-light-green-light.html",
+        tech: "HTML + CSS + JavaScript",
+      },
+    ],
+    desktop: [
+      {
+        image: innoImg,
+        desc: "Inno Medical: Desktop application for a mini-enterprise, managing stock, invoices, and other business operations with a focus on efficiency.",
+        repo: null,
+        demo: innoVideo,
+        tech: "PHP + sqlite",
       },
     ],
     mobile: [
       {
-        image: "https://via.placeholder.com/300x150",
-        desc:
-          "Mobile App for a fitness tracker, offering personalized workout plans, progress tracking, and gamified challenges for user engagement.",
-      },
-      {
-        image: "https://via.placeholder.com/300x150",
-        desc:
-          "Food delivery mobile app with sleek UI, smart recommendations, and live order tracking, designed to enhance user convenience.",
+        image: appImg,
+        desc: "E-Learning App: Mobile application for a startup, offering podcasts, a chatbot, games, and educational content to enhance learning experiences.",
+        repo: null,
+        demo: amyVideo,
+        tech: "Flutter + Dart + Firebase",
       },
     ],
+  };
+
+  const projectsToShow = projects[activeTab].slice(startIndex, startIndex + 3);
+  const totalProjects = projects[activeTab].length;
+  const canGoNext = startIndex + 3 < totalProjects;
+  const canGoPrev = startIndex > 0;
+
+  const handleNext = () => {
+    if (canGoNext) {
+      setStartIndex(startIndex + 3);
+    }
+  };
+
+  const handlePrev = () => {
+    if (canGoPrev) {
+      setStartIndex(startIndex - 3);
+    }
   };
 
   return (
@@ -43,39 +89,90 @@ export default function Projects() {
       <div className="project-tabs">
         <button
           className={`tab ${activeTab === "web" ? "active" : ""}`}
-          onClick={() => setActiveTab("web")}
+          onClick={() => {
+            setActiveTab("web");
+            setStartIndex(0);
+          }}
         >
-          <span className="tab-text">Web Application</span>
+          <span className="tab-text">Web Applications</span>
+        </button>
+        <button
+          className={`tab ${activeTab === "desktop" ? "active" : ""}`}
+          onClick={() => {
+            setActiveTab("desktop");
+            setStartIndex(0);
+          }}
+        >
+          <span className="tab-text">Desktop Applications</span>
         </button>
         <button
           className={`tab ${activeTab === "mobile" ? "active" : ""}`}
-          onClick={() => setActiveTab("mobile")}
+          onClick={() => {
+            setActiveTab("mobile");
+            setStartIndex(0);
+          }}
         >
-          <span className="tab-text">Mobile Application</span>
+          <span className="tab-text">Mobile Applications</span>
         </button>
       </div>
 
-      <div className="projects-grid">
-        {projects[activeTab].map((project, index) => (
-          <div className="project-card" key={index}>
-            <img
-              src={project.image}
-              alt={`Project ${index + 1}`}
-              className="project-image"
-            />
-            <p className="project-desc">{project.desc}</p>
-            <div className="project-links">
-              <button className="repo-btn">
-                <span className="link-icon"><FaGithub /> </span>
-                <span className="link-text">Repository </span>
-              </button>
-              <button className="demo-btn">
-                <span className="link-icon"><FaExternalLinkAlt /> </span> 
-                <span className="link-text">Demo </span>
-              </button>
+      <div className="projects-carousel">
+        <button
+          className={`arrow-btn ${!canGoPrev ? "disabled" : ""}`}
+          onClick={handlePrev}
+          disabled={!canGoPrev}
+        >
+          <FaArrowLeft />
+        </button>
+        <div className="projects-grid">
+          {projectsToShow.map((project, index) => (
+            <div className="project-card" key={index}>
+              {project.video ? (
+                <video
+                  src={project.video}
+                  controls
+                  className="project-video"
+                  width="100%"
+                >
+                  Your browser does not support the video tag.
+                </video>
+              ) : (
+                <img
+                  src={project.image}
+                  alt={`Project ${startIndex + index + 1}`}
+                  className="project-image"
+                />
+              )}
+              <p className="project-desc">{project.desc}</p>
+              <p className="project-tech">Tech: {project.tech}</p>
+              <div className="project-links">
+                {project.repo && (
+                  <a href={project.repo} target="_blank" rel="noopener noreferrer">
+                    <button className="repo-btn">
+                      <span className="link-icon"><FaGithub /></span>
+                      <span className="link-text">Repository</span>
+                    </button>
+                  </a>
+                )}
+                {project.demo && (
+                  <a href={project.demo} target="_blank" rel="noopener noreferrer">
+                    <button className="demo-btn">
+                      <span className="link-icon"><FaExternalLinkAlt /></span>
+                      <span className="link-text">Demo</span>
+                    </button>
+                  </a>
+                )}
+              </div>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
+        <button
+          className={`arrow-btn ${!canGoNext ? "disabled" : ""}`}
+          onClick={handleNext}
+          disabled={!canGoNext}
+        >
+          <FaArrowRight />
+        </button>
       </div>
     </section>
   );

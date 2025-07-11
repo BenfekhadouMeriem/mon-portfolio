@@ -4,23 +4,22 @@
   box-sizing: border-box;
 }
 
-html, body {
-  margin: 0;
-  padding: 0;
-  overflow-x: hidden;
+html, body, #root {
+  height: 100%;
 }
-
 
 body {
   margin: 0;
   padding: 0;
   font-family: 'Inter', sans-serif;
-  background: linear-gradient(135deg, #1a001a, #0C0112);
+  background: url("./assets/bg.png") no-repeat center top;
+  background-size: cover;
+  background-color: #0C0112; /* fallback si l’image ne charge pas */
   color: #f3f3f3;
   overflow-x: hidden;
   min-height: 100vh;
-  perspective: 1000px;
 }
+
 
 a {
   text-decoration: none;
@@ -536,7 +535,7 @@ a {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 13px 25px;
+  padding: 0px 17px;
   border-radius: 16px;
   font-size: 1.3rem;
   font-weight: 500;
@@ -637,33 +636,27 @@ a {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.15) 0%, rgba(0, 0, 0, 0.6) 70%);
-  box-shadow: 0 0 20px rgba(255, 255, 255, 0.3), inset 0 0 15px rgba(0, 0, 0, 0.7);
+ /*  box-shadow: none; suppression du glow initial */
   font-size: 2rem;
-  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  transition: transform 0.4s ease;
   position: relative;
   overflow: hidden;
+ /* background: none;  suppression du background */
 }
 
+/* Suppression de l'effet de glow tournant */
 .skills-section .skill-icon::before {
-  content: '';
-  position: absolute;
-  width: 120%;
-  height: 120%;
-  background: radial-gradient(circle at 40% 40%, rgba(255, 255, 255, 0.25), transparent 60%);
-  opacity: 0.4;
-  z-index: 1;
-  animation: rotateGlow 6s infinite linear;
+  content: none;
 }
 
-@keyframes rotateGlow {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
-}
-
-.skill-item:hover .skill-icon {
-  transform: scale(1.15);
-  box-shadow: 0 0 30px rgba(255, 255, 255, 0.5), inset 0 0 20px rgba(0, 0, 0, 0.8);
+.skills-section .skill-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  z-index: 2;
+  position: relative;
+  transition: filter 0.3s ease;
+  filter: brightness(1.1) contrast(1.2);
 }
 
 .dots-container {
@@ -674,8 +667,8 @@ a {
 }
 
 .dot {
-  width: 14px;
-  height: 14px;
+  width: 13px;
+  height: 13px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.1);
   box-shadow: 0 0 6px rgba(0, 0, 0, 0.6);
@@ -683,25 +676,311 @@ a {
 }
 
 /* Active Dots with Gradients */
-.skill-html .dot.active { background: linear-gradient(90deg, #ff4500, #ff6347); box-shadow: 0 0 10px #ff4500; }
-.skill-css .dot.active { background: linear-gradient(90deg, #1e90ff, #4169e1); box-shadow: 0 0 10px #1e90ff; }
-.skill-js .dot.active { background: linear-gradient(90deg, #ffd700, #daa520); box-shadow: 0 0 10px #ffd700; }
-.skill-react .dot.active { background: linear-gradient(90deg, #00d8ff, #6a0dad); box-shadow: 0 0 10px #00d8ff; }
-.skill-node .dot.active { background: linear-gradient(90deg, #3cb371, #2e7d32); box-shadow: 0 0 10px #3cb371; }
-.skill-python .dot.active { background: linear-gradient(90deg, #306998, #4b8bbe); box-shadow: 0 0 10px #306998; }
-.skill-mongodb .dot.active { background: linear-gradient(90deg, #4db33d, #2e7d32); box-shadow: 0 0 10px #4db33d; }
-.skill-git .dot.active { background: linear-gradient(90deg, #f1502f, #e96228); box-shadow: 0 0 10px #f1502f; }
-.skill-express .dot.active { background: linear-gradient(90deg, #000000, #333333); box-shadow: 0 0 10px #000000; }
-.skill-bootstrap .dot.active { background: linear-gradient(90deg, #563d7c, #7952b3); box-shadow: 0 0 10px #563d7c; }
-.skill-tailwind .dot.active { background: linear-gradient(90deg, #06b6d4, #3b82f6); box-shadow: 0 0 10px #06b6d4; }
-.skill-webpack .dot.active { background: linear-gradient(90deg, #8dd6f9, #1c78c0); box-shadow: 0 0 10px #8dd6f9; }
-.skill-jest .dot.active { background: linear-gradient(90deg, #99425b, #c03d5a); box-shadow: 0 0 10px #99425b; }
-.skill-docker .dot.active { background: linear-gradient(90deg, #0db7ed, #2496ed); box-shadow: 0 0 10px #0db7ed; }
-.skill-postgresql .dot.active { background: linear-gradient(90deg, #336791, #1a5fb4); box-shadow: 0 0 10px #336791; }
-.skill-firebase .dot.active { background: linear-gradient(90deg, #ffca28, #ff9800); box-shadow: 0 0 10px #ffca28; }
-.skill-graphql .dot.active { background: linear-gradient(90deg, #e535ab, #9d2ecc); box-shadow: 0 0 10px #e535ab; }
+/* Active Dots - Optimisé pour fond sombre */
+.skill-html .dot.active {
+  background: linear-gradient(90deg, #ff5e3a, #ff4500);
+  box-shadow: 0 0 12px #ff4500;
+}
 
-/* Skill Icons with matching gradients */
+.skill-css .dot.active {
+  background: linear-gradient(90deg, #2997ff, #1e90ff);
+  box-shadow: 0 0 12px #1e90ff;
+}
+
+.skill-js .dot.active {
+  background: linear-gradient(90deg, #ffdf40, #ffd700);
+  box-shadow: 0 0 12px #ffd700;
+}
+
+.skill-react .dot.active {
+  background: linear-gradient(90deg, #61dafb, #00d8ff);
+  box-shadow: 0 0 12px #00d8ff;
+}
+
+.skill-node .dot.active {
+  background: linear-gradient(90deg, #68a063, #3cb371);
+  box-shadow: 0 0 12px #3cb371;
+}
+
+.skill-python .dot.active {
+  background: linear-gradient(90deg, #ffe96b, #ffd328);
+  box-shadow: 0 0 12px #ffd328;
+}
+
+.skill-mongodb .dot.active {
+  background: linear-gradient(90deg, #4db33d, #3fa037);
+  box-shadow: 0 0 12px #4db33d;
+}
+
+.skill-git .dot.active {
+  background: linear-gradient(90deg, #f34f29, #f1502f);
+  box-shadow: 0 0 12px #f1502f;
+}
+
+.skill-express .dot.active {
+  background: linear-gradient(90deg, #444444, #000000);
+  box-shadow: 0 0 12px #000000;
+}
+
+.skill-bootstrap .dot.active {
+  background: linear-gradient(90deg, #a77eff, #915ddf);
+  box-shadow: 0 0 12px #915ddf;
+}
+
+.skill-tailwind .dot.active {
+  background: linear-gradient(90deg, #38bdf8, #06b6d4);
+  box-shadow: 0 0 12px #06b6d4;
+}
+
+.skill-webpack .dot.active {
+  background: linear-gradient(90deg, #8ed5fa, #1c78c0);
+  box-shadow: 0 0 12px #8dd6f9;
+}
+
+.skill-jest .dot.active {
+  background: linear-gradient(90deg, #c63a57, #99425b);
+  box-shadow: 0 0 12px #99425b;
+}
+
+.skill-docker .dot.active {
+  background: linear-gradient(90deg, #2496ed, #0db7ed);
+  box-shadow: 0 0 12px #0db7ed;
+}
+
+.skill-postgresql .dot.active {
+  background: linear-gradient(90deg, #4d80aa, #3b6b9a);
+  box-shadow: 0 0 12px #4d80aa;
+}
+
+.skill-firebase .dot.active {
+  background: linear-gradient(90deg, #ffcb2b, #ffca28);
+  box-shadow: 0 0 12px #ffca28;
+}
+
+.skill-graphql .dot.active {
+  background: linear-gradient(90deg, #e535ab, #d16ae6);
+  box-shadow: 0 0 12px #e535ab;
+}
+
+.skill-django .dot.active {
+  background: linear-gradient(90deg, #2ecc71, #27ae60);
+  box-shadow: 0 0 12px #27ae60;
+}
+
+.skill-laravel .dot.active {
+  background: linear-gradient(90deg, #ff2d20, #f9322c);
+  box-shadow: 0 0 12px #f9322c;
+}
+
+.skill-php .dot.active {
+  background: linear-gradient(90deg, #7e91cc, #6d82c8);
+  box-shadow: 0 0 12px #6d82c8;
+}
+
+.skill-flutter .dot.active {
+  background: linear-gradient(90deg, #02569b, #13b9fd);
+  box-shadow: 0 0 12px #13b9fd;
+}
+
+.skill-dart .dot.active {
+  background: linear-gradient(90deg, #00c5dc, #33aadd);
+  box-shadow: 0 0 12px #00c5dc;
+}
+
+.skill-mysql .dot.active {
+  background: linear-gradient(90deg, #00b3b3, #0099a1);
+  box-shadow: 0 0 12px #00b3b3;
+}
+
+.skill-nextjs .dot.active {
+  background: linear-gradient(90deg, #f8f9fa, #e9ecef);
+  box-shadow: 0 0 12px #e9ecef;
+}
+
+.skill-github .dot.active {
+  background: linear-gradient(90deg, #e0e0e0, #bdbdbd);
+  box-shadow: 0 0 12px #bdbdbd;
+}
+
+
+.skill-html:hover .skill-icon {
+  box-shadow: 0 0 15px rgba(255, 69, 0, 0.7);
+}
+
+.skill-css:hover .skill-icon {
+  box-shadow: 0 0 15px rgba(30, 144, 255, 0.7);
+}
+
+.skill-js:hover .skill-icon {
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.7);
+}
+
+.skill-react:hover .skill-icon {
+  box-shadow: 0 0 15px rgba(0, 216, 255, 0.7);
+}
+
+.skill-node:hover .skill-icon {
+  box-shadow: 0 0 15px rgba(60, 179, 113, 0.7);
+}
+
+.skill-tailwind:hover .skill-icon {
+  box-shadow: 0 0 15px rgba(6, 182, 212, 0.7);
+}
+
+.skill-php:hover .skill-icon {
+  box-shadow: 0 0 15px rgba(137, 147, 190, 0.7);
+}
+
+.skill-laravel:hover .skill-icon {
+  box-shadow: 0 0 15px rgba(249, 50, 44, 0.7);
+}
+
+.skill-bootstrap:hover .skill-icon {
+  box-shadow: 0 0 15px rgba(121, 82, 179, 0.7);
+}
+
+.skill-python:hover .skill-icon {
+  box-shadow: 0 0 15px rgba(48, 105, 152, 0.7);
+}
+
+.skill-nextjs:hover .skill-icon {
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.7);
+}
+
+.skill-dart:hover .skill-icon {
+  box-shadow: 0 0 15px rgba(0, 180, 171, 0.7);
+}
+
+.skill-flutter:hover .skill-icon {
+  box-shadow: 0 0 15px rgba(19, 185, 253, 0.7);
+}
+
+.skill-firebase:hover .skill-icon {
+  box-shadow: 0 0 15px rgba(255, 202, 40, 0.7);
+}
+
+.skill-mysql:hover .skill-icon {
+  box-shadow: 0 0 15px rgba(0, 117, 143, 0.7);
+}
+
+.skill-mongodb:hover .skill-icon {
+  box-shadow: 0 0 15px rgba(77, 179, 61, 0.7);
+}
+
+.skill-postgresql:hover .skill-icon {
+  box-shadow: 0 0 15px rgba(51, 103, 145, 0.7);
+}
+
+.skill-github:hover .skill-icon {
+  box-shadow: 0 0 15px rgba(110, 84, 148, 0.7);
+}
+
+.skill-git:hover .skill-icon {
+  box-shadow: 0 0 15px rgba(241, 80, 47, 0.7);
+}
+
+.skill-nextjs:hover .skill-icon {
+  box-shadow: 0 0 15px rgba(142, 142, 142, 0.7);
+}
+
+.skill-django:hover .skill-icon {
+  box-shadow: 0 0 15px rgba(38, 174, 1, 0.7);
+}
+
+
+.skill-name {
+  font-size: 1.1rem;
+  font-weight: bold;
+  margin-bottom: 8px;
+  display: inline-block;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.skill-html .skill-name {
+  background-image: linear-gradient(90deg, #ff5e3a, #ff4500);
+}
+
+.skill-css .skill-name {
+  background-image: linear-gradient(90deg, #2997ff, #1e90ff);
+}
+
+.skill-js .skill-name {
+  background-image: linear-gradient(90deg, #ffd700, #ffdf40);
+}
+
+
+.skill-react .skill-name {
+  background-image: linear-gradient(90deg, #00d8ff, #61dafb);
+}
+
+.skill-node .skill-name {
+  background-image: linear-gradient(90deg, #3cb371, #68e191);
+}
+
+.skill-tailwind .skill-name {
+  background-image: linear-gradient(90deg, #38d4f8, #06c6d4);
+}
+
+.skill-nextjs .skill-name {
+  background-image: linear-gradient(90deg, #ffffff, #dcdcdc);
+}
+
+.skill-php .skill-name {
+  background-image: linear-gradient(90deg, #7e91cc, #6d82c8);
+}
+
+.skill-laravel .skill-name {
+  background-image: linear-gradient(90deg, #f9322c, #fb503b);
+}
+
+.skill-bootstrap .skill-name {
+  background-image: linear-gradient(90deg, #a77eff, #915ddf);
+}
+
+.skill-python .skill-name {
+  background-image: linear-gradient(90deg, #ffe96b, #ffd328);
+}
+
+.skill-django .skill-name {
+  background-image: linear-gradient(90deg, #2ecc71, #27ae60);
+}
+
+
+.skill-dart .skill-name {
+  background-image: linear-gradient(90deg, #00c5dc, #33aadd);
+}
+
+.skill-flutter .skill-name {
+  background-image: linear-gradient(90deg, #02569b, #13b9fd);
+}
+
+.skill-firebase .skill-name {
+  background-image: linear-gradient(90deg, #ffca28, #ff9800);
+}
+
+.skill-mysql .skill-name {
+  background-image: linear-gradient(90deg, #00b3b3, #0099a1);
+}
+
+.skill-mongodb .skill-name {
+  background-image: linear-gradient(90deg, #4db33d, #2e7d32);
+}
+
+.skill-postgresql .skill-name {
+  background-image: linear-gradient(90deg, #4d80aa, #3b6b9a);
+}
+
+.skill-github .skill-name {
+  background-image: linear-gradient(90deg, #e0e0e0, #bdbdbd);
+}
+
+.skill-git .skill-name {
+  background-image: linear-gradient(90deg, #f1502f, #e96228);
+}
+
+/* Skill Icons with matching gradients 
 .skill-html .skill-icon { background: linear-gradient(135deg, #ff4500, #ff6347); }
 .skill-css .skill-icon { background: linear-gradient(135deg, #1e90ff, #4169e1); }
 .skill-js .skill-icon { background: linear-gradient(135deg, #ffd700, #daa520); }
@@ -719,7 +998,7 @@ a {
 .skill-postgresql .skill-icon { background: linear-gradient(135deg, #336791, #1a5fb4); }
 .skill-firebase .skill-icon { background: linear-gradient(135deg, #ffca28, #ff9800); }
 .skill-graphql .skill-icon { background: linear-gradient(135deg, #e535ab, #9d2ecc); }
-
+*/
 
 
 /* project */
@@ -815,10 +1094,185 @@ a {
   z-index: 1;
 }
 
+/* Projects Carousel */
+.projects-carousel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 20px;
+  transform-style: preserve-3d;
+}
+
+/* Projects Grid */
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(3, minmax(280px, 1fr));
   gap: 30px;
+  max-width: 100%;
+  transform: perspective(800px) translateZ(10px);
+  transition: transform 0.3s ease;
+}
+
+/* Project Card */
+.project-card {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 0 15px rgba(255, 75, 226, 0.3);
+  transition: 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 400px; /* Ensure consistent card height */
+}
+
+/* Hover Effect */
+.project-card:hover {
+  transform: translateY(-8px);
+}
+
+/* Project Image */
+.project-image {
+  width: 100%;
+  border-radius: 10px;
+  margin-bottom: 15px;
+  object-fit: cover;
+}
+
+/* Project Description */
+.project-desc {
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  color: #ccc;
+  text-align: left;
+  flex-grow: 1; /* Allow description to take available space */
+}
+
+/* Project Tech */
+.project-tech {
+  font-size: 0.9rem;
+  color: #f3e8ff;
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+/* Project Links */
+.project-links {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin-top: auto; /* Push buttons to the bottom */
+}
+
+/* Base Button Style */
+.repo-btn,
+.demo-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 21px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  background-image:
+    linear-gradient(#1a1a1a, #1a1a1a),
+    linear-gradient(to right, #A020F0 35%, #ED6172 100%);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  transition: 0.3s ease;
+}
+
+/* Icon */
+.link-icon {
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+/* Text with Gradient */
+.link-text {
+  background: linear-gradient(to right, #A020F0 27%, #FA6D60 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  transition: 0.3s ease;
+}
+
+/* Hover & Active */
+.repo-btn:hover,
+.demo-btn:hover {
+  background: linear-gradient(to right, #A020F0 35%, #ED6172 100%);
+  box-shadow: 0 0 10px #A020F0, 0 0 20px #ED6172;
+}
+
+.repo-btn:hover .link-text,
+.demo-btn:hover .link-text {
+  color: white;
+  background: none;
+  background-clip: unset;
+  -webkit-background-clip: unset;
+}
+
+/* Arrow Buttons */
+.arrow-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid transparent;
+  background-image: 
+    linear-gradient(#1a1a1a, #1a1a1a),
+    linear-gradient(to right, #A020F0 35%, #ED6172 100%);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  border-radius: 50%;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #fff;
+  font-size: 1.2rem;
+  box-shadow: 0 0 15px rgba(160, 32, 240, 0.3);
+  transition: all 0.3s ease;
+  transform: perspective(800px) translateZ(10px);
+}
+
+.arrow-btn:hover:not(.disabled) {
+  background: linear-gradient(to right, #A020F0 35%, #ED6172 100%);
+  box-shadow: 0 0 20px rgba(160, 32, 240, 0.6), 0 0 30px rgba(237, 97, 114, 0.4);
+  transform: perspective(800px) translateZ(20px) scale(1.05);
+}
+
+.arrow-btn.disabled {
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  box-shadow: none;
+  cursor: not-allowed;
+  opacity: 0.5;
+  transform: perspective(800px) translateZ(0);
+}
+
+.project-video {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .projects-grid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+  .arrow-btn {
+    padding: 10px;
+    font-size: 1rem;
+  }
 }
 
 .project-card {

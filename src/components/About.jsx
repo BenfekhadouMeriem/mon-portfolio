@@ -1,6 +1,9 @@
 import React from 'react';
 import { FaLaptopCode, FaMobileAlt, FaPuzzlePiece } from 'react-icons/fa';
 import backPic from '../assets/back.jpg';
+import pcPic from "../assets/icons/pc.svg";
+import phonePic from "../assets/icons/phone.svg";
+import moPic from "../assets/icons/mo.svg";
 
 export default function About() {
   return (
@@ -21,15 +24,15 @@ export default function About() {
           </p>
           <div className="skills-list">
             <button className="skill-button">
-              <span className="skill-icon"><FaLaptopCode /></span>
+              <img src={pcPic} alt="Pc" />
               <span className="skill-text">Web Application Development</span>
             </button>
             <button className="skill-button">
-              <span className="skill-icon"><FaMobileAlt /></span>
+              <img src={phonePic} alt="Phone" />
               <span className="skill-text">Mobile Application Development</span>
             </button>
             <button className="skill-button">
-              <span className="skill-icon"><FaPuzzlePiece /></span>
+              <img src={moPic} alt="Mo" />
               <span className="skill-text">Problem Solving</span>
             </button>
           </div>

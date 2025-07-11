@@ -42,7 +42,7 @@ const Hero = () => {
 
           <div className="social-icons">
             <a
-              href="https://github.com/yourusername"
+              href="https://github.com/BenfekhadouMeriem"
               className="icon-circle github"
               aria-label="GitHub Profile"
               target="_blank"
@@ -51,9 +51,8 @@ const Hero = () => {
               <img src={githubPic} alt="GitHub" />
             </a>
 
-
             <a
-              href="https://linkedin.com/in/yourusername"
+              href="https://www.linkedin.com/in/meriem-benfekhadou-b38846315/"
               className="icon-circle linkedin"
               aria-label="LinkedIn Profile"
               target="_blank"
@@ -63,7 +62,7 @@ const Hero = () => {
             </a>
 
             <a
-              href="mailto:your.email@example.com"
+              href="mailto:benfekhadoumeriem@gmail.com"
               className="icon-circle gmail"
               aria-label="Email Contact"
             >

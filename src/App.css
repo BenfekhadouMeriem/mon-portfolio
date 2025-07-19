@@ -1135,6 +1135,7 @@ a {
   .project-card,
   .project-card.empty {
     min-height: 280px; /* Réduit de 300px à 280px */
+    min-height: auto; /* Réduit de 300px à 280px */
     padding: 15px; /* Réduit de 20px à 15px */
   }
 
@@ -1200,6 +1201,7 @@ a {
     font-size: clamp(0.6rem, 1.8vw, 0.7rem); /* Réduit légèrement */
   }
 }
+
 /* Contact Section */
 .contact-section {
   padding: clamp(30px, 6vw, 55px) clamp(15px, 4vw, 30px);
@@ -1308,6 +1310,7 @@ a {
   .contact-form {
     max-width: 100%;
     padding: 30px;
+    max-width: 100%;
     box-shadow: 0 0 20px rgba(160, 32, 240, 0.4);
   }
 

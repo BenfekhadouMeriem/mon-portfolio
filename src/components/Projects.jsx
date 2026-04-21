@@ -6,6 +6,7 @@ import omcImg from "../assets/project/omc.png";
 import suiqgameImg from "../assets/project/suiqgame.png";
 import innoImg from "../assets/project/inno.png";
 import appImg from "../assets/project/app1.png";
+import conciergiteImg from "../assets/project/conciergiteImg.jpg"
 
 
 export default function Projects() {
@@ -14,6 +15,13 @@ export default function Projects() {
 
   const projects = {
     web: [
+      {
+        image: conciergiteImg,
+        desc: "Site vitrine dynamique avec contenu entièrement modifiable via une interface admin (textes, images, sections…). Intégration d’un module de statistiques pour le suivi du trafic, des clics et des conversions.\n Développé avec Next.js, React et PostgreSQL pour des performances optimales et une gestion efficace des données.",
+        repo: null,
+        demo: "https://conciergite.com/",
+        tech: "Next js + React + PostgreSQL",
+      },
       {
         image: globalAgriImg,
         desc: "Global Agri Food: Corporate website for an Algerian agri-food distributor, built during my internship and used as my license PFE. Features admin login (admin/adminadmin) and focuses on trust-building with clear structure and intuitive navigation.",

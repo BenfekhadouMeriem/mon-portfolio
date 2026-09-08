@@ -1,5 +1,5 @@
 import React from 'react';
-import { SiHtml5, SiCss3, SiJavascript, SiReact, SiNodedotjs, SiPython, SiMongodb, SiGit, SiExpress, SiBootstrap, SiTailwindcss, SiWebpack, SiJest, SiDocker, SiPostgresql, SiFirebase, SiGraphql } from 'react-icons/si';
+import { SiHtml5, SiCss, SiJavascript, SiReact, SiNodedotjs, SiPython, SiMongodb, SiGit, SiExpress, SiBootstrap, SiTailwindcss, SiWebpack, SiJest, SiDocker, SiPostgresql, SiFirebase, SiGraphql } from 'react-icons/si';
 import htmlPic from "../assets/icons/html.svg";
 import cssPic from "../assets/icons/css.svg";
 import jsPic from "../assets/icons/js.svg";
